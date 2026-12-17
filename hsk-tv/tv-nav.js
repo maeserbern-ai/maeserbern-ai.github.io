@@ -186,6 +186,15 @@
     if (e.keyCode === 13 && current && !typing(current)) { e.preventDefault(); e.stopPropagation(); }
   }, true);
 
+  // LG Magic Remote / mouse pointer: pointing at a button highlights it, same as the arrow keys.
+  document.addEventListener('mouseover', function (e) {
+    var el = e.target && e.target.closest ? e.target.closest(SELECTOR) : null;
+    if (!el || el === current) return;
+    var list = targets();
+    while (el && list.indexOf(el) < 0) el = el.parentElement && el.parentElement.closest ? el.parentElement.closest(SELECTOR) : null;
+    if (el && el !== current) setFocus(el);
+  }, true);
+
   // Keep a button selected after every screen change
   new MutationObserver(function () {
     if (!current || !document.contains(current) || !visible(current)) {
